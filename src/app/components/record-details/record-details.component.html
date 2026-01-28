@@ -1,0 +1,98 @@
+<div class="record-details-container">
+  <h2>Record Details</h2>
+  
+  <div *ngIf="isLoading" class="loading">Loading record details...</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div *ngIf="record && !isLoading" class="card">
+    <div class="detail-row">
+      <div class="detail-label">Record ID:</div>
+      <div class="detail-value">{{ record.id }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Record Title:</div>
+      <div class="detail-value">{{ record.recordTitle | lowercase }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Artist:</div>
+      <div class="detail-value">{{ record.artist }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Format:</div>
+      <div class="detail-value">{{ record.format }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Genre:</div>
+      <div class="detail-value">{{ record.genre }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Release Year:</div>
+      <div class="detail-value">{{ record.releaseYear }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Price:</div>
+      <div class="detail-value">${{ formatPrice(record.price) }}</div>
+    </div>
+    
+    <div class="detail-row">
+      <div class="detail-label">Stock Quantity:</div>
+      <div class="detail-value">{{ record.stockQuantity }} ({{ record.stockQuantity | stockStatus }})</div>
+    </div>
+
+    <div *ngIf="record.customerId" class="customer-section">
+      <h3>Customer Information</h3>
+      
+      <div class="detail-row">
+        <div class="detail-label">Customer ID:</div>
+        <div class="detail-value">{{ record.customerId }}</div>
+      </div>
+      
+      <div class="detail-row">
+        <div class="detail-label">First Name:</div>
+        <div class="detail-value">{{ record.customerFirstName || '-' }}</div>
+      </div>
+      
+      <div class="detail-row">
+        <div class="detail-label">Last Name:</div>
+        <div class="detail-value">{{ record.customerLastName || '-' }}</div>
+      </div>
+      
+      <div class="detail-row">
+        <div class="detail-label">Contact Number:</div>
+        <div class="detail-value">{{ record.customerContactNumber || '-' }}</div>
+      </div>
+      
+      <div class="detail-row">
+        <div class="detail-label">Email:</div>
+        <div class="detail-value">{{ record.customerEmail || '-' }}</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button 
+        (click)="goBack()" 
+        class="btn btn-secondary">
+        Back to List
+      </button>
+      <button 
+        (click)="updateRecord()" 
+        class="btn btn-success"
+        [disabled]="!canUpdate()">
+        Update
+      </button>
+      <button 
+        (click)="deleteRecord()" 
+        class="btn btn-danger"
+        [disabled]="!canDelete()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+

@@ -8,9 +8,7 @@ import { AuthService } from './auth.service';
   providedIn: 'root'
 })
 export class RecordService {
-  private apiUrl = 'http://localhost:3000/api'; // Adjust based on your backend URL
-
-  // Pre-loaded sample records for development
+  private apiUrl = 'http://localhost:3000/api';
   private defaultRecords: Record[] = [
     {
       id: 1,
@@ -164,7 +162,6 @@ export class RecordService {
     }
   ];
 
-  // Pre-loaded formats
   private defaultFormats: Format[] = [
     { id: 1, name: 'Vinyl' },
     { id: 2, name: 'CD' },
@@ -172,7 +169,6 @@ export class RecordService {
     { id: 4, name: 'Digital' }
   ];
 
-  // Pre-loaded genres
   private defaultGenres: Genre[] = [
     { id: 1, name: 'Rock' },
     { id: 2, name: 'Pop' },
@@ -204,7 +200,6 @@ export class RecordService {
       headers: this.getHeaders()
     }).pipe(
       catchError(() => {
-        // Return pre-loaded records if API is unavailable
         return of([...this.defaultRecords]);
       })
     );
@@ -215,7 +210,6 @@ export class RecordService {
       headers: this.getHeaders()
     }).pipe(
       catchError(() => {
-        // Return pre-loaded record if API is unavailable
         const record = this.defaultRecords.find(r => r.id === id);
         if (record) {
           return of(record);
@@ -227,10 +221,6 @@ export class RecordService {
 
   createRecord(record: Record): Observable<Record> {
     const headers = this.getHeaders();
-    console.log('Creating record - URL:', `${this.apiUrl}/records`);
-    console.log('Creating record - Headers:', headers);
-    console.log('Creating record - Data:', record);
-    
     return this.http.post<Record>(`${this.apiUrl}/records`, record, {
       headers: headers
     });
@@ -238,10 +228,6 @@ export class RecordService {
 
   updateRecord(id: number, record: Record): Observable<Record> {
     const headers = this.getHeaders();
-    console.log('Updating record - URL:', `${this.apiUrl}/records/${id}`);
-    console.log('Updating record - Headers:', headers);
-    console.log('Updating record - Data:', record);
-    
     return this.http.put<Record>(`${this.apiUrl}/records/${id}`, record, {
       headers: headers
     });
@@ -258,7 +244,6 @@ export class RecordService {
       headers: this.getHeaders()
     }).pipe(
       catchError(() => {
-        // Return pre-loaded formats if API is unavailable
         return of(this.defaultFormats);
       })
     );
@@ -269,15 +254,8 @@ export class RecordService {
       headers: this.getHeaders()
     }).pipe(
       catchError(() => {
-        // Return pre-loaded genres if API is unavailable
         return of(this.defaultGenres);
       })
     );
   }
 }
-
-
-
-
-
-

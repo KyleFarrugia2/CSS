@@ -222,15 +222,9 @@ export class RecordListComponent implements OnInit {
   }
 
   updateRecord(id: number): void {
-    console.log('Update button clicked, checking permissions...');
-    const canUpdate = this.canUpdate();
-    console.log('Can update?', canUpdate);
-    console.log('Current user:', this.authService.getCurrentUser());
-    
-    if (canUpdate) {
+    if (this.canUpdate()) {
       this.router.navigate(['/records', id, 'edit']);
     } else {
-      console.warn('Update blocked - user does not have update permission');
       alert('You do not have permission to update records. Required role: Store Manager or System Admin');
     }
   }
@@ -249,9 +243,7 @@ export class RecordListComponent implements OnInit {
   }
 
   canUpdate(): boolean {
-    const result = this.authService.hasPermission('update');
-    console.log('canUpdate() called, result:', result);
-    return result;
+    return this.authService.hasPermission('update');
   }
 
   canDelete(): boolean {

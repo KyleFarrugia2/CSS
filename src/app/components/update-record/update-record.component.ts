@@ -385,13 +385,10 @@ export class UpdateRecordComponent implements OnInit {
       this.errorMessage = '';
       this.successMessage = '';
 
-
       const formData = this.recordForm.value;
-      console.log('Updating record:', this.recordId, formData); // Debug log
       
       this.recordService.updateRecord(this.recordId, formData).subscribe({
         next: (response) => {
-          console.log('Record updated successfully:', response); // Debug log
           this.successMessage = 'Record updated successfully!';
           this.isLoading = false;
           setTimeout(() => {
@@ -399,15 +396,6 @@ export class UpdateRecordComponent implements OnInit {
           }, 1500);
         },
         error: (error: any) => {
-          console.error('Error updating record:', error); // Debug log
-          console.error('Error details:', {
-            status: error.status,
-            statusText: error.statusText,
-            message: error.message,
-            error: error.error
-          });
-          
-          // More detailed error messages
           if (error.status === 0) {
             this.errorMessage = 'Cannot connect to server. Please ensure the backend is running on http://localhost:3000';
           } else if (error.status === 401) {

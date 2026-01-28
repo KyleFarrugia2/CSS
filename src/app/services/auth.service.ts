@@ -23,7 +23,6 @@ export class AuthService {
     private http: HttpClient,
     private router: Router
   ) {
-    // Check for stored user on service initialization
     const storedUser = localStorage.getItem('currentUser');
     if (storedUser) {
       this.currentUserSubject.next(JSON.parse(storedUser));
@@ -34,21 +33,16 @@ export class AuthService {
     // Always use backend API for authentication (returns proper JWT token)
     return this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials).pipe(
       tap(response => {
-        console.log('Login response from backend:', response);
         const user: User = {
           email: response.user.email,
           role: response.user.role,
           token: response.token
         };
-        console.log('Storing user:', user);
-        console.log('User role:', user.role, 'Type:', typeof user.role);
         localStorage.setItem('currentUser', JSON.stringify(user));
         localStorage.setItem('token', response.token);
         this.currentUserSubject.next(user);
-        console.log('User stored and BehaviorSubject updated');
       }),
       catchError((error) => {
-        // Fallback to default credentials if backend is unavailable
         const defaultUser = this.defaultUsers.find(
           u => u.email === credentials.email && u.password === credentials.password
         );
@@ -74,7 +68,6 @@ export class AuthService {
           return of(mockResponse);
         }
 
-        // If backend fails and no default user matches, throw error
         return throwError(() => error);
       })
     );
@@ -98,39 +91,19 @@ export class AuthService {
   hasPermission(action: 'view' | 'add' | 'update' | 'delete'): boolean {
     const user = this.getCurrentUser();
     if (!user) {
-      console.log('hasPermission: No user found');
       return false;
     }
 
-    // Normalize role (trim whitespace, handle case)
     const userRole = (user.role || '').trim();
-    console.log('hasPermission check:', { 
-      user: user.email, 
-      role: userRole, 
-      roleType: typeof userRole,
-      roleLength: userRole.length,
-      action 
-    });
     
     switch (userRole) {
       case 'Salesperson':
-        const salesResult = action === 'view' || action === 'add';
-        console.log('Salesperson permission result:', salesResult);
-        return salesResult;
+        return action === 'view' || action === 'add';
       case 'Store Manager':
-        const managerResult = action === 'view' || action === 'add' || action === 'update';
-        console.log('Store Manager permission result:', managerResult);
-        return managerResult;
+        return action === 'view' || action === 'add' || action === 'update';
       case 'System Admin':
-        console.log('System Admin: All permissions granted');
         return true;
       default:
-        console.error('Unknown role:', userRole, 'Expected: Salesperson, Store Manager, or System Admin');
-        console.error('Role comparison:', {
-          'Salesperson': userRole === 'Salesperson',
-          'Store Manager': userRole === 'Store Manager',
-          'System Admin': userRole === 'System Admin'
-        });
         return false;
     }
   }
@@ -139,9 +112,4 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 }
-
-
-
-
-
 
